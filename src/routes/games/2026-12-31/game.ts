@@ -1,3 +1,3 @@
 import type { GameInfo } from '#lib/games.ts';
 
-export default { title: 'Globetrot' } satisfies GameInfo;
+export default { title: 'First Steps' } satisfies GameInfo;
