@@ -23,3 +23,6 @@ export const games: Game[] = Object.entries(modules)
 		return { ...info, date, path: `/games/${date}` as PageRouteId };
 	})
 	.sort((a, b) => b.date.localeCompare(a.date));
+
+/** Today's date where this code is running, as YYYY-MM-DD. */
+export const today = () => new Date().toLocaleDateString('en-CA');

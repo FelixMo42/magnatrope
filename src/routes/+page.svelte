@@ -1,6 +1,20 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { dev } from '$app/env';
 	import { resolve } from '$app/paths';
-	import { games } from '#lib/games.ts';
+	import { games, today } from '#lib/games.ts';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+
+	// Start from the build date to match the prerendered page, then use the
+	// visitor's date, so a new game appears even before the daily rebuild.
+	let visitorDate = $state<string>();
+	onMount(() => (visitorDate = today()));
+
+	const released = $derived(
+		games.filter((game) => dev || game.date <= (visitorDate ?? data.builtOn))
+	);
 
 	// Dates have no time, so format in UTC to keep the day the same everywhere.
 	const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
@@ -28,9 +42,9 @@
 		</a>
 	</header>
 
-	{#if games.length > 0}
+	{#if released.length > 0}
 		<ul>
-			{#each games as game (game.path)}
+			{#each released as game (game.path)}
 				<li>
 					<a class="card" href={resolve(game.path)}>
 						<h2>{game.title}</h2>

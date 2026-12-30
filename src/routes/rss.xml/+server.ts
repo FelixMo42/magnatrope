@@ -1,5 +1,5 @@
 import { resolve } from '$app/paths';
-import { games } from '#lib/games.ts';
+import { games, today } from '#lib/games.ts';
 import type { RequestHandler } from './$types';
 
 export const prerender = true;
@@ -10,7 +10,8 @@ const escape = (text: string) =>
 export const GET: RequestHandler = ({ url }) => {
 	const absolute = (path: string) => escape(new URL(path, url).href);
 
-	const items = games.map((game) => {
+	const released = games.filter((game) => game.date <= today());
+	const items = released.map((game) => {
 		const link = absolute(resolve(game.path));
 		return `
 		<item>
